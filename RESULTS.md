@@ -80,6 +80,9 @@ Only 3 pre periods -> smoothness bounds widen fast; report honestly in Limitatio
   - real CI: baseline -0.108 (p = 0.13), firm trends -0.194 (p = 0.041), sector x year FE -0.291 (p = 0.003)
   - Supports H2 once pre-trends are accounted for; supplementary evidence only.
 
+## Sector clustering (`06_robustness`, `clustering.csv`)
+- H1: SE 0.069 (firm) vs 0.055 (59 sectors), p < 0.001; H2 emissions p = 0.003, real revenue p < 0.001, real CI p = 0.31 (25 sectors). Conclusions unchanged; firm clustering is more conservative.
+
 ## Answer to the RQ (current draft)
 Yes: after the 2022 shock, firms with high pre-crisis energy intensity reduced carbon intensity by about 19%
 more than other firms. The decline reflects lower emissions; output did not fall beyond pre-existing trends,
