@@ -7,6 +7,7 @@ Steps
     3. Build panel + PPI
     4. Export event studies + HonestDiD (R)
     5. Execute all notebooks (tables -> output/tables, figures -> output/figures)
+    6. Mechanism analysis (extra LSEG fields, geographic revenue, country energy prices)
 
 R is located via the RSCRIPT environment variable, the PATH, or the default
 Windows install folders.
@@ -57,6 +58,17 @@ def main():
 
     for nb in NOTEBOOKS:
         run([PY, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace", f"notebooks/{nb}.ipynb"])
+
+    # 6. Mechanism analysis
+    if not list(Path("data/raw/lseg").glob("raw_mech_*.csv")):
+        run([PY, "src/download_lseg_mechanism.py"])
+    if not list(Path("data/raw/lseg").glob("raw_geo_*.csv")):
+        run([PY, "src/download_lseg_geo.py"])
+    if not Path("data/raw/eurostat/raw_nrg_pc_203.csv").exists():
+        run([PY, "src/download_energy_prices.py"])
+    run([PY, "src/build_geo.py"])
+    run([PY, "src/mechanism.py"])
+    run([PY, "src/energy_price_channel.py"])
 
     print("\nDone. Tables: output/tables/  Figures: output/figures/  Summary: RESULTS.md")
 

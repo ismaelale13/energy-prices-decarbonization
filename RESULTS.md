@@ -87,3 +87,15 @@ Only 3 pre periods -> smoothness bounds widen fast; report honestly in Limitatio
 Yes: after the 2022 shock, firms with high pre-crisis energy intensity reduced carbon intensity by about 19%
 more than other firms. The decline reflects lower emissions; output did not fall beyond pre-existing trends,
 so the evidence is consistent with real decarbonization, though the mechanism estimates are imprecise.
+
+## Mechanism analysis (30 Nov 2026, `mechanism.py`, `energy_price_channel.py`)
+- Decomposition ln CI = ln(CO2/energy) + ln(energy/revenue), H1 sample: energy per revenue -0.198 (p = 0.005), CO2 per energy -0.009 (n.s.), energy use -0.173 (p = 0.017).
+  -> the decline comes from using less energy, not from a cleaner energy mix.
+- H2 (industrial): energy per real revenue 0.001 in the baseline, but -0.191 (p = 0.18) with firm trends and -0.202 (p = 0.047) with sector x year FE; CO2 per energy n.s. in all specifications.
+- Electricity share of energy use +0.025 (p = 0.06); renewable share of purchased electricity -0.086 (p = 0.02) -> no switch to green power.
+- Outsourcing: Scope 3 falls (-0.81, likely reporting changes), cost of revenue / revenue unchanged once trends are removed -> no sign of outsourcing.
+- Employees -0.070 (H1, p = 0.01); H2 +0.095 (n.s.) with firm trends, -0.082 (p = 0.07) with sector x year FE -> mixed. Capex unchanged. PPE fails the pre-trend test.
+- Revenue share in Europe unchanged (-0.001, 143 firms); measures where sales occur, not production.
+- Sectors mostly outside the EU ETS (154 firms): carbon intensity -0.110 (n.s.), energy per revenue -0.303 (p = 0.07); ETS-type sectors: carbon intensity -0.261 (p = 0.001).
+- Country energy prices (263 firms, 17 countries, country x year FE): Post x High x price change (per SD) -0.136 (p = 0.09); electricity -0.155 (p = 0.10); gas -0.097 (n.s.).
+  -> suggestive: the effect is larger where industrial energy prices rose more, while the carbon price was the same.

@@ -8,7 +8,7 @@ Code for the Master's thesis *Energy Prices and Corporate Decarbonization* (Chai
 ```
 src/                 data download, panel construction, HonestDiD export (Python) and analysis (R)
 notebooks/           data checks, EDA, main results, robustness
-data/raw/eurostat    Eurostat PPI and gas imports (public)
+data/raw/eurostat    Eurostat PPI, gas imports and industrial gas/electricity prices (public)
 data/raw/ons         ONS MM22 UK producer price indices (public)
 data/raw/lseg        LSEG firm data (NOT included, licensed)
 data/processed       generated panel (NOT included)
@@ -51,9 +51,12 @@ RESULTS.md           summary of all results
 | Panel | `python src/build_panel.py`, `python src/add_ppi.py` | `data/processed/` |
 | HonestDiD | `python src/export_event_study.py`, `Rscript src/honestdid.R` | `output/honestdid/`, `output/tables/` |
 | Analysis | notebooks `02_data_checks` -> `07_honestdid` | `output/tables/`, `output/figures/` |
+| Mechanism data (LSEG) | `python src/download_lseg_mechanism.py`, `python src/download_lseg_geo.py` | `data/raw/lseg/raw_mech_*`, `raw_geo_*` |
+| Energy prices (Eurostat) | `python src/download_energy_prices.py` | `data/raw/eurostat/raw_nrg_pc_203.csv`, `raw_nrg_pc_205.csv` |
+| Mechanism analysis | `python src/build_geo.py`, `python src/mechanism.py`, `python src/energy_price_channel.py` | `output/tables/mech_did.csv`, `mech_extra.csv`, `energy_price_channel.csv` |
 
 ### Notes on replication
-- The firm data were downloaded on 2 November 2026. LSEG occasionally revises historical ESG and
+- The main firm data were downloaded on 2 November 2026, the additional mechanism fields on 30 November 2026. LSEG occasionally revises historical ESG and
   financial values, so a new download can produce slightly different numbers.
 - The notebooks are stored with their outputs, so all results can be read on GitHub without running anything.
 - Constituents are fixed to the STOXX Europe 600 on 31 December 2021 (`0#.STOXX(2021-12-31)`).
